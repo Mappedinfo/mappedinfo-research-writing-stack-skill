@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mappedinfo Research Writing Stack"
+  short_description: "Install and validate Zotero, Obsidian, and MarkTex"
+  default_prompt: "Use $mappedinfo-research-writing-stack to install and verify the Zotero Bridge, Obsidian Mirror, and MarkTex workflow for my vault."
+
