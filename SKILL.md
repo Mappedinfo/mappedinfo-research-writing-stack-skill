@@ -1,12 +1,6 @@
 ---
 name: mappedinfo-research-writing-stack
-description: >
-  Install, update, validate, demonstrate, or troubleshoot the Mappedinfo
-  research writing stack: Local Zotero Bridge, Local Zotero Mirror, and MarkTex.
-  Use when the user mentions spreading or onboarding these tools, Zotero XPI,
-  BRAT installation, Obsidian citation rendering, citekeys, APA/BibTeX export,
-  MarkTex, latexmk, MacTeX/TeX Live, or a Zotero-to-Obsidian-to-PDF writing
-  workflow.
+description: "安装、更新、验证或排查 Local Zotero Bridge、Local Zotero Mirror 与 MarkTex 的桌面集成，也可演示完整的 Zotero→Obsidian→PDF 流程。根据用户要维护的组件选择指南；一般引文排版、论文写作或单个 LaTeX 命令由当前任务处理。"
 ---
 
 # Mappedinfo Research Writing Stack
@@ -31,78 +25,14 @@ Before installing, query GitHub Releases for the latest versions. Treat these
 as minimum known-good versions from the first public stack: Bridge `0.2.17`,
 Mirror `0.1.12`, MarkTex `0.1.5`.
 
-## Operating Rules
+## 选择工作入口
 
-- Keep Zotero item keys internal. User-facing writing uses citekeys only.
-- Never disable unrelated Zotero plugins while updating Local Zotero Bridge.
-- Obsidian Markdown remains clean; rendered citations, references panels, and
-  MarkTex output are virtual or generated artifacts.
-- Local Zotero Mirror owns Obsidian-side citation rendering, current-citation
-  panel, APA/BibTeX copy, and `.bib` export.
-- MarkTex does not depend on Zotero APIs. It reads the current note and a
-  same-directory `.bib`, then compiles with local `latexmk -xelatex`.
-- MarkTex must not embed cache PDFs in an iframe. Open generated PDFs through
-  Obsidian native tabs when indexed, or through the local filesystem.
+按请求的结果打开一份对应指南，沿用现有安装和当前故障位置。
 
-## Quick Workflow
+| 请求 | 读取与停止位置 |
+|---|---|
+| 安装、升级或首次打通组件 | [安装矩阵](references/install-matrix.md)。只需更新一个组件时直接读取 [Bridge](references/bridge.md)、[Mirror](references/mirror.md) 或 [MarkTex](references/marktex.md) 的一份指南。新建整套环境可沿用矩阵中的端到端顺序。 |
+| 复核配置或诊断同步、引文、编译故障 | [本地检查与故障定位](references/diagnose.md)。先验证现状，只对故障所属组件采取已授权的修复。 |
+| 展示已配置系统的写作流程 | [演示验收](references/demo.md)。用可读 citekey 走通用户要求展示的步骤。 |
 
-1. Identify the target vault and confirm this is desktop Obsidian.
-2. Install Zotero Bridge from the latest GitHub Release `.xpi`.
-3. Verify Bridge at `http://127.0.0.1:23119/obsidian-zotero/status`.
-4. Install BRAT in Obsidian if needed.
-5. Add BRAT beta plugins:
-   - `https://github.com/Mappedinfo/local-zotero-mirror`
-   - `https://github.com/Mappedinfo/MarkTex`
-6. Reload Obsidian and verify plugin manifests inside `.obsidian/plugins/`.
-7. In Local Zotero Mirror, run `Sync Zotero Library`.
-8. In a note, write `[@citekey]`; verify Live Preview / Reading Mode and the
-   current-citation panel.
-9. Use Mirror to `Copy APA`, `Copy BibTeX`, or `Save .bib`.
-10. Open MarkTex Workbench, save/compile the note, then open the generated PDF.
-
-For detailed install, update, demo, and troubleshooting steps, read
-`references/install-matrix.md`.
-
-## Fast Local Check
-
-Use the bundled checker when a vault path is known:
-
-```bash
-python3 /Users/shiqi/.codex/skills/mappedinfo-research-writing-stack/scripts/check_local_stack.py \
-  --vault /path/to/vault
-```
-
-The checker reports:
-
-- Local Zotero Bridge status and schema.
-- Installed Obsidian plugin versions.
-- BRAT presence.
-- `latexmk` detection.
-- Common next actions.
-
-## Acceptance Demo
-
-Use one Zotero item with a readable citekey. A successful demo has all of:
-
-- `GET /obsidian-zotero/status` returns JSON with `ok: true`.
-- Local Zotero Mirror sync creates or updates a paper note.
-- `[@citekey]` renders as APA parenthetical citation.
-- The current-citation panel lists the paper and can open note/Zotero/PDF when
-  links exist.
-- `Save .bib` creates `<note-basename>.bib` next to the current note.
-- MarkTex generates LaTeX containing `\parencite{citekey}` and compiles a PDF
-  with `biblatex-apa + biber`.
-
-## When Something Fails
-
-First run the fast local check. Then inspect only the relevant layer:
-
-- Bridge unreachable: Zotero not running, Bridge disabled, wrong port, or XPI
-  install failed.
-- Missing citekey: Bridge did not expose a citation key and the generated
-  readable citekey/aliases need re-sync.
-- Obsidian buttons disabled: Mirror index or paper note link fields are missing;
-  run a sync and inspect `.obsidian-zotero-index.json`.
-- MarkTex PDF missing: compile failed; open build folder and inspect `main.log`.
-- MarkTex PDF exists but won't open: use filesystem open path, not iframe.
-
+只要一条 BibTeX、APA 引文或普通 LaTeX 解释时，直接完成该操作。触发本技能的条件是处理上述集成本身。
